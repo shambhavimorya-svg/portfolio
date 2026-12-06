@@ -8,7 +8,7 @@
   <title>Shambhavi Morya — Digital Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -24,6 +24,7 @@
   <main>
     <section class="hero section" id="home">
       <div class="hero-copy">
+        <div class="terminal-greeting" aria-label="Terminal greeting"><div class="terminal-bar"><span></span><span></span><span></span><b>shambhavi@portfolio: ~</b></div><div class="terminal-line"><i>➜</i> <span class="terminal-command">hello, world!</span></div><div class="terminal-output">Building ideas, one line at a time<span class="terminal-cursor">▍</span></div></div>
         <p class="eyebrow"><span class="status-dot"></span> OPEN TO LEARNING & COLLABORATION</p>
         <h1>Curious mind.<br><em>Future in</em> <span class="highlight">AI.</span></h1>
         <p class="hero-intro">I'm <strong>Shambhavi Morya</strong> — a first-year B.Tech CSE (AI/ML) student exploring technology, building fundamentals and turning ideas into practical solutions.</p>
@@ -121,11 +122,12 @@
           <p class="achievement-date">22 NOVEMBER 2026 · ONLINE</p>
         </article>
       </div>
-      <div class="evidence-gallery">
-        <div><p class="section-kicker">FIELD NOTES / 01</p><h3>Moments behind the milestones.</h3><p class="muted">A glimpse of the recognition and community announcements.</p></div>
-        <figure class="evidence-item"><img src="assets/ncc-day-quiz-podium.webp" alt="BGI NCC Day quiz recognition poster showing the winners and gold medal position"><figcaption>NCC Day quiz · Gold medal recognition</figcaption></figure>
-        <figure class="evidence-item"><img src="assets/google-game-on-night-winners.webp" alt="Google Student Ambassador community announcement naming Shambhavi among the Game On Night winners"><figcaption>Game On Night · Winners announcement</figcaption></figure>
+      <div class="gallery-intro"><div><p class="section-kicker">FIELD NOTES / PHOTO LOG</p><h3>Little moments. <em>Big milestones.</em></h3><p class="muted">A visual log of campus memories, recognition and community moments.</p></div><span class="gallery-counter">02 / SNAPSHOTS</span></div>
+      <div class="evidence-gallery photo-gallery">
+        <figure class="evidence-item"><button class="gallery-image-button" type="button" aria-label="View NCC Day quiz recognition poster"><img src="assets/ncc-day-quiz-podium.webp" alt="NCC Day quiz recognition poster showing the winners and gold medal position"></button><figcaption><b>01 / NCC DAY</b><span>Quiz · Gold medal recognition</span></figcaption></figure>
+        <figure class="evidence-item"><button class="gallery-image-button" type="button" aria-label="View Google community winner announcement"><img src="assets/google-game-on-night-winners.webp" alt="Google Student Ambassador community announcement naming Shambhavi among the Game On Night winners"></button><figcaption><b>02 / GOOGLE COMMUNITY</b><span>Game On Night · Winners announcement</span></figcaption></figure>
       </div>
+      <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="gallery-lightbox-close" type="button" aria-label="Close image">×</button><img src="" alt=""><p></p></div>
       <div class="certifications-block certificate-showcase">
         <div class="certificate-heading"><div><div class="section-kicker">CREDENTIALS / 01—04</div><h3>Proof of <em>curiosity.</em></h3><p class="muted">Workshops, learning milestones and recognition — documented as the journey grows.</p></div><a class="credential-link" href="https://www.linkedin.com/in/shambhavi-morya-b77358435/" target="_blank" rel="noreferrer">VIEW LINKEDIN ↗</a></div>
         <div class="certificate-gallery">
@@ -154,7 +156,7 @@
       <div class="section-kicker">07 / THE NEXT CHAPTER</div>
       <p class="eyebrow">HAVE AN IDEA, OPPORTUNITY OR JUST WANT TO CONNECT?</p>
       <h2>Let's make<br><em>something matter.</em></h2>
-      <a class="email-link" href="mailto:shambhavimorya@gmail.com">shambhavimorya@gmail.com <span>↗</span></a>
+      <div class="contact-terminal"><div class="contact-terminal-head"><span>CONTACT.EXE</span><span>● READY TO CONNECT</span></div><p class="contact-prompt"><span>➜</span> Let’s turn a good idea into a real project.</p><a class="email-link" href="mailto:shambhavimorya@gmail.com">shambhavimorya@gmail.com <span>↗</span></a><p class="contact-hint">Click the email to open your email app and write a message.</p></div>
       <div class="social-links">
         <a href="https://www.linkedin.com/in/shambhavi-morya-b77358435/" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
         <a href="https://github.com/shambhavimorya-svg" target="_blank" rel="noreferrer">GITHUB ↗</a>

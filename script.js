@@ -75,3 +75,21 @@ document.querySelectorAll('.skill-card, .project-card, .achievement-card, .crede
     window.setTimeout(() => el.classList.remove('tap-wiggle'), 460);
   });
 });
+
+
+// Photo gallery lightbox
+const galleryLightbox = document.getElementById('galleryLightbox');
+if (galleryLightbox) {
+  const lightboxImage = galleryLightbox.querySelector('img');
+  const lightboxCaption = galleryLightbox.querySelector('p');
+  const closeGallery = () => { galleryLightbox.classList.remove('open'); galleryLightbox.setAttribute('aria-hidden','true'); lightboxImage.src=''; };
+  document.querySelectorAll('.gallery-image-button').forEach(button => button.addEventListener('click', () => {
+    const image = button.querySelector('img');
+    const caption = button.closest('.evidence-item').querySelector('figcaption').innerText;
+    lightboxImage.src = image.src; lightboxImage.alt = image.alt; lightboxCaption.textContent = caption;
+    galleryLightbox.classList.add('open'); galleryLightbox.setAttribute('aria-hidden','false');
+  }));
+  galleryLightbox.querySelector('.gallery-lightbox-close').addEventListener('click', closeGallery);
+  galleryLightbox.addEventListener('click', event => { if (event.target === galleryLightbox) closeGallery(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeGallery(); });
+}
