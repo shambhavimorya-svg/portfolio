@@ -27,3 +27,10 @@ Open `index.html` in a browser. Keep the `assets` folder beside it; it contains 
 
 ## Profile image
 Your professional portrait is stored at `assets/shambhavi-profile.webp` and is referenced locally by `index.html`.
+
+
+## Portfolio 2.0 update
+- Adds a responsive interactive credential-card gallery and detail modal.
+- Credential titles, issuers and dates are based on public LinkedIn profile information. Cards are designed summaries, not original certificate scans.
+- Keeps the existing NCC and Game On Night evidence images and existing GitHub Pages structure.
+- Upload/replace the contents of this folder in the existing `portfolio` repository; keep the `assets` folder.
