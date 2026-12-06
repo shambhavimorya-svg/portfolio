@@ -32,3 +32,46 @@ if (credentialModal) {
   credentialModal.addEventListener('click', event => { if (event.target === credentialModal) close(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
 }
+
+// Motion system: reveal sections as they enter view, highlight active section,
+// and give cards/buttons a small tactile wiggle on tap/click.
+const revealTargets = document.querySelectorAll('.section-kicker, .section-heading, .section-grid, .education-card, .skill-card, .project-card, .achievement-card, .evidence-item, .credential-card, .timeline-item, .contact-section h2');
+revealTargets.forEach((el, index) => {
+  el.classList.add('js-reveal');
+  el.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+});
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach(el => revealObserver.observe(el));
+} else {
+  revealTargets.forEach(el => el.classList.add('is-visible'));
+}
+
+const sections = [...document.querySelectorAll('main section[id]')];
+const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
+if ('IntersectionObserver' in window) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+      }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  sections.forEach(section => sectionObserver.observe(section));
+}
+
+document.querySelectorAll('.skill-card, .project-card, .achievement-card, .credential-card, .education-card, .evidence-item, .timeline-item, .button, .nav a').forEach(el => {
+  el.addEventListener('click', () => {
+    el.classList.remove('tap-wiggle');
+    void el.offsetWidth;
+    el.classList.add('tap-wiggle');
+    window.setTimeout(() => el.classList.remove('tap-wiggle'), 460);
+  });
+});
